@@ -1,0 +1,7 @@
+dataset,url
+HARDTESTS,https://huggingface.co/datasets/sigcp/hardtests_problems
+CodeContests,https://huggingface.co/datasets/deepmind/code_contests
+TACO,https://huggingface.co/datasets/BAAI/TACO
+OpenR1-Codeforces,https://huggingface.co/datasets/open-r1/codeforces
+APPS,https://huggingface.co/datasets/codeparrot/apps
+xCodeEval,https://zenodo.org/records/15033911

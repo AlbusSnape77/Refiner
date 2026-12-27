@@ -1,0 +1,900 @@
+{
+  "causes": {
+    "C1": {
+      "definition": "程序实际计算的目标、候选集合或合法范围偏离题意。",
+      "id": "C1",
+      "name": "题意与候选集合"
+    },
+    "C2": {
+      "definition": "给定正确状态和目标，某条路径被错误地允许、跳过或重复执行。",
+      "id": "C2",
+      "name": "控制与前置条件"
+    },
+    "C3": {
+      "definition": "一个编号、键、坐标或容量被解释成另一个对象或坐标空间。",
+      "id": "C3",
+      "name": "身份、索引与归属"
+    },
+    "C4": {
+      "definition": "应跨步骤保存、重置或传播的信息在错误时刻被读写。",
+      "id": "C4",
+      "name": "状态与更新时序"
+    },
+    "C5": {
+      "definition": "量的运算、符号、精度或存储类型造成数值偏差。",
+      "id": "C5",
+      "name": "数值表达与可表示范围"
+    },
+    "C6": {
+      "definition": "已有候选的聚合、配对、选择或判等关系错误。",
+      "id": "C6",
+      "name": "组合、选择与等价关系"
+    },
+    "C7": {
+      "definition": "程序在合法输入上不能按约完成，证据指向不收敛、过多工作或过大空间。",
+      "id": "C7",
+      "name": "进展与资源代价"
+    },
+    "C8": {
+      "definition": "代码的调用、名称、声明、输入输出或运行入口与目标环境约定冲突。",
+      "id": "C8",
+      "name": "程序与外部约定"
+    }
+  },
+  "sites": {
+    "L1": {
+      "definition": "最先错误的是真假条件或分支选择。",
+      "id": "L1",
+      "name": "条件判断"
+    },
+    "L10": {
+      "definition": "偏差来自整段算法表示，以上位置无法描述一个更小的首次分歧。",
+      "id": "L10",
+      "name": "跨语句算法块"
+    },
+    "L2": {
+      "definition": "遍历起止、步长、递归参数或终止条件导致首次偏差。",
+      "id": "L2",
+      "name": "循环与递归控制"
+    },
+    "L3": {
+      "definition": "对象大小、存储类型、可见范围或初始化就在声明处错误。",
+      "id": "L3",
+      "name": "声明、分配与初值"
+    },
+    "L4": {
+      "definition": "首次读取或写入的对象、下标或时刻错误。",
+      "id": "L4",
+      "name": "状态读写与索引"
+    },
+    "L5": {
+      "definition": "首次错误是一个可定位的运算或比较表达式。",
+      "id": "L5",
+      "name": "算术、比较与聚合表达式"
+    },
+    "L6": {
+      "definition": "选择了错误的函数、接收对象、实参或参数顺序。",
+      "id": "L6",
+      "name": "函数或方法调用"
+    },
+    "L7": {
+      "definition": "内部结果可正确取得，交给调用者或标准输出时取错内容或格式。",
+      "id": "L7",
+      "name": "返回与输出"
+    },
+    "L8": {
+      "definition": "导入解析、名称绑定、括号或声明合法性被破坏。",
+      "id": "L8",
+      "name": "依赖、名称与语言结构"
+    },
+    "L9": {
+      "definition": "缺失的动作在现有程序没有对应语句，指向应插入的相邻源码。",
+      "id": "L9",
+      "name": "遗漏逻辑的插入处"
+    }
+  },
+  "operations": {
+    "01": {
+      "cause": "C3",
+      "definition": "同一数值编号被当作不同对象的键。",
+      "id": "01",
+      "name": "编号指向了另一个对象",
+      "site": "L4"
+    },
+    "02": {
+      "cause": "C6",
+      "definition": "单元素贡献误取区间总量。",
+      "id": "02",
+      "name": "把汇总值当成单个值",
+      "site": "L5"
+    },
+    "03": {
+      "cause": "C4",
+      "definition": "主值已更新，读取所依赖的副本仍旧。",
+      "id": "03",
+      "name": "更新后漏同步",
+      "site": "L4"
+    },
+    "04": {
+      "cause": "C2",
+      "definition": "合法性需要同时成立的条件漏查一项。",
+      "id": "04",
+      "name": "组合条件漏查",
+      "site": "L1"
+    },
+    "05": {
+      "cause": "C6",
+      "definition": "排序准则与后续二分比较准则不同。",
+      "id": "05",
+      "name": "排序和查找使用的顺序不一致",
+      "site": "L5"
+    },
+    "06": {
+      "cause": "C7",
+      "definition": "合法解空间被逐个枚举，规模证据表明超出工作量。",
+      "id": "06",
+      "name": "枚举的候选过多",
+      "site": "L2"
+    },
+    "07": {
+      "cause": "C1",
+      "definition": "可跳过的选择被写成连续窗口或前缀。",
+      "id": "07",
+      "name": "把可跳选的对象强制连续选取",
+      "site": "L2"
+    },
+    "08": {
+      "cause": "C1",
+      "definition": "已有生成器的端点或模板遗漏独立合法值。",
+      "id": "08",
+      "name": "候选范围漏掉合法取值",
+      "site": "L2"
+    },
+    "09": {
+      "cause": "C3",
+      "definition": "在正确对象上把反向坐标、位移或相对顺序换反。",
+      "id": "09",
+      "name": "位置映射的方向用反",
+      "site": "L4"
+    },
+    "10": {
+      "cause": "C5",
+      "definition": "算式正确，某一步或结果存入的类型无法表示。",
+      "id": "10",
+      "name": "中间运算溢出",
+      "site": "L5"
+    },
+    "11": {
+      "cause": "C8",
+      "definition": "当前语言禁止该位置的定义、修饰符或访问。",
+      "id": "11",
+      "name": "声明放在不合法的作用域",
+      "site": "L8"
+    },
+    "12": {
+      "cause": "C1",
+      "definition": "应随输入变化的答案路径保留模板常量。",
+      "id": "12",
+      "name": "输出仍是占位值",
+      "site": "L7"
+    },
+    "13": {
+      "cause": "C4",
+      "definition": "两段历史被压成一个状态，但未来合法动作不同。",
+      "id": "13",
+      "name": "递推丢失下一步所需状态",
+      "site": "L10"
+    },
+    "14": {
+      "cause": "C3",
+      "definition": "全局编码在局部窗口内换了含义，仍沿用旧解释。",
+      "id": "14",
+      "name": "全局编码未按当前窗口重判",
+      "site": "L1"
+    },
+    "15": {
+      "cause": "C2",
+      "definition": "一次部分覆盖与多个子区间相交，只访问了一边。",
+      "id": "15",
+      "name": "区间查询漏访相交分支",
+      "site": "L1"
+    },
+    "16": {
+      "cause": "C4",
+      "definition": "删除主记录后仍有可检索副本。",
+      "id": "16",
+      "name": "删除漏掉索引副本",
+      "site": "L9"
+    },
+    "17": {
+      "cause": "C4",
+      "definition": "子状态在父状态完成更新前复制，造成快照偏差。",
+      "id": "17",
+      "name": "子状态复制早于父状态更新",
+      "site": "L4"
+    },
+    "18": {
+      "cause": "C8",
+      "definition": "调用对象、形参类型或实参形式不兼容。",
+      "id": "18",
+      "name": "接口调用与实际类型不匹配",
+      "site": "L6"
+    },
+    "19": {
+      "cause": "C5",
+      "definition": "替代数值实现对题面所需操作域算不对。",
+      "id": "19",
+      "name": "替代算术操作超出所需范围",
+      "site": "L5"
+    },
+    "20": {
+      "cause": "C4",
+      "definition": "状态转移在计算新下标时再次加入已经消费的旧状态。",
+      "id": "20",
+      "name": "写入下标重复计入旧状态",
+      "site": "L4"
+    },
+    "21": {
+      "cause": "C4",
+      "definition": "进入新阶段时应重置的局部状态延续。",
+      "id": "21",
+      "name": "新阶段沿用了上阶段状态",
+      "site": "L3"
+    },
+    "22": {
+      "cause": "C5",
+      "definition": "机器字边缘的掩码截去了最后一个有效位。",
+      "id": "22",
+      "name": "末字掩码丢掉合法端点",
+      "site": "L5"
+    },
+    "23": {
+      "cause": "C6",
+      "definition": "子区间有不同可达条件，合并误读全量或受限字段。",
+      "id": "23",
+      "name": "区间合并混用受限与全量摘要",
+      "site": "L5"
+    },
+    "24": {
+      "cause": "C8",
+      "definition": "指定版本文档与最小运行均表明该方法不存在。",
+      "id": "24",
+      "name": "调用了不存在的接口",
+      "site": "L6"
+    },
+    "25": {
+      "cause": "C8",
+      "definition": "目标环境允许的依赖或源码作用域中无法解析所需符号。",
+      "id": "25",
+      "name": "依赖或名称不可见",
+      "site": "L8"
+    },
+    "26": {
+      "cause": "C8",
+      "definition": "至少两个已知版本的文档或可执行调用证明 API 已变。",
+      "id": "26",
+      "name": "使用过期接口契约",
+      "site": "L6"
+    },
+    "27": {
+      "cause": "C8",
+      "definition": "计算结果可核对，但序列化方式、顺序或单位违反显式输出约定。",
+      "id": "27",
+      "name": "输出协议不合",
+      "site": "L7"
+    },
+    "28": {
+      "cause": "C7",
+      "definition": "下一次调用或循环回到相同状态且退出条件仍为假。",
+      "id": "28",
+      "name": "递归或循环没有进展",
+      "site": "L2"
+    },
+    "29": {
+      "cause": "C7",
+      "definition": "大小取决于合法输入，按声明可推出空间超过可用量。",
+      "id": "29",
+      "name": "存储规模超过可用资源",
+      "site": "L3"
+    },
+    "30": {
+      "cause": "C1",
+      "definition": "能指出源码实际计算的对象，并给出题面要求不同结果的合法输入。",
+      "id": "30",
+      "name": "任务对象或目标函数理解偏离",
+      "site": "L10"
+    },
+    "31": {
+      "cause": "C3",
+      "definition": "数组存取用 A 的编号，容量却由 B 决定。",
+      "id": "31",
+      "name": "给一组对象按另一组的数量分配空间",
+      "site": "L3"
+    },
+    "32": {
+      "cause": "C6",
+      "definition": "比较已经区分优劣，但分支选错返回对象或方向。",
+      "id": "32",
+      "name": "选中分支与返回对象不一致",
+      "site": "L7"
+    },
+    "33": {
+      "cause": "C4",
+      "definition": "同一事件在立即应用和延迟传播等位置重复生效。",
+      "id": "33",
+      "name": "一次逻辑更新被执行两次",
+      "site": "L4"
+    },
+    "34": {
+      "cause": "C5",
+      "definition": "题意要求精确相等或方向判定，固定 epsilon 改变结果。",
+      "id": "34",
+      "name": "用浮点容差替代精确判定",
+      "site": "L1"
+    },
+    "35": {
+      "cause": "C1",
+      "definition": "已知边界正确，但删除、截取或保留的是另一侧。",
+      "id": "35",
+      "name": "区间筛选删反保留侧",
+      "site": "L6"
+    },
+    "36": {
+      "cause": "C8",
+      "definition": "程序已有可调用求解入口，执行路径没有走到它。",
+      "id": "36",
+      "name": "入口没有接上已有求解逻辑",
+      "site": "L9"
+    },
+    "37": {
+      "cause": "C6",
+      "definition": "表示相同只说明摘要一致，却被用于要求严格相同的对象。",
+      "id": "37",
+      "name": "用有碰撞的指纹直接判等",
+      "site": "L5"
+    },
+    "38": {
+      "cause": "C5",
+      "definition": "局部量已经带上扣减符号，总量更新时再次减去。",
+      "id": "38",
+      "name": "同一贡献被取反两次",
+      "site": "L5"
+    },
+    "39": {
+      "cause": "C4",
+      "definition": "递推开始时本就存在的一个合法对象没有计入。",
+      "id": "39",
+      "name": "初始状态漏计恒有对象",
+      "site": "L3"
+    },
+    "40": {
+      "cause": "C3",
+      "definition": "应比较内容排名或键值，却用节点编号判断是否同组。",
+      "id": "40",
+      "name": "比较实体身份替代语义等价",
+      "site": "L5"
+    },
+    "41": {
+      "cause": "C8",
+      "definition": "字段个数由题面给出，读取器却要求这些数字必须全部出现在当前行。",
+      "id": "41",
+      "name": "把物理换行当作数值字段边界",
+      "site": "L6"
+    },
+    "42": {
+      "cause": "C1",
+      "definition": "题目要求从执行产生的事件求值，程序直接汇总执行前的原始符号或频次。",
+      "id": "42",
+      "name": "把原始内容当作执行结果",
+      "site": "L10"
+    },
+    "43": {
+      "cause": "C7",
+      "definition": "用最小值和最大值排除不相交区域，面对落在范围内但从未出现的查询值时遍历大量分支。",
+      "id": "43",
+      "name": "用范围摘要筛查值是否存在导致遍历过多",
+      "site": "L2"
+    },
+    "44": {
+      "cause": "C8",
+      "definition": "交付文本的外层标记或重复程序成为编译输入。",
+      "id": "44",
+      "name": "说明文字或多份草稿混入源文件",
+      "site": "L8"
+    },
+    "45": {
+      "cause": "C8",
+      "definition": "只交付片段、空文件或说明，缺少完成任务所需的程序主体。",
+      "id": "45",
+      "name": "可执行程序主体缺失",
+      "site": "L9"
+    },
+    "46": {
+      "cause": "C3",
+      "definition": "判定过程中保留了变换后的值，却失去重建合法答案所需的原始对象或编号。",
+      "id": "46",
+      "name": "构造答案时遗失原始对象",
+      "site": "L4"
+    },
+    "47": {
+      "cause": "C2",
+      "definition": "调用只对限定取值成立的运算前，遗漏了合法特殊值的分流。",
+      "id": "47",
+      "name": "特殊值进入不适用的通用计算",
+      "site": "L9"
+    },
+    "48": {
+      "cause": "C4",
+      "definition": "初始化先写入推导结果或已访问标记，后续约束传播失去给未定状态赋值的机会。",
+      "id": "48",
+      "name": "传播之前把待求状态标为已求得",
+      "site": "L4"
+    },
+    "49": {
+      "cause": "C5",
+      "definition": "排名和整除计数的下标基准混用，恰在周期边界时跳过包含目标的整段。",
+      "id": "49",
+      "name": "按排名跳过周期时跨过目标周期",
+      "site": "L5"
+    },
+    "50": {
+      "cause": "C6",
+      "definition": "同一对象的后续更新依赖更新后的基值，程序却重复用初值计算。",
+      "id": "50",
+      "name": "连续增量仍按初始基值计算收益",
+      "site": "L5"
+    },
+    "51": {
+      "cause": "C7",
+      "definition": "每次操作只涉及少数对象，却为试算或回滚复制整个状态。",
+      "id": "51",
+      "name": "局部试算反复复制全量状态",
+      "site": "L3"
+    },
+    "52": {
+      "cause": "C8",
+      "definition": "同一变量的声明维数与初始化分配或后续访问层数不一致，导致编译失败或容器形状不满足该操作。",
+      "id": "52",
+      "name": "声明维数与分配或索引不一致",
+      "site": "L3"
+    },
+    "53": {
+      "cause": "C8",
+      "definition": "在同一题次内，程序已读完某一段输入，又从已前移的输入流重读该段，导致读到空值或吞掉后续字段。",
+      "id": "53",
+      "name": "同一输入段被重复读取",
+      "site": "L6"
+    },
+    "54": {
+      "cause": "C8",
+      "definition": "两处声明把同一名称绑定在语言禁止重名的作用域内，导致重复定义或类型声明冲突。",
+      "id": "54",
+      "name": "同一作用域重复声明标识符",
+      "site": "L8"
+    },
+    "55": {
+      "cause": "C8",
+      "definition": "匿名函数引用外层变量时，缺少必要捕获，或该变量的赋值方式不满足目标语言的捕获规则，导致编译失败。",
+      "id": "55",
+      "name": "匿名函数捕获变量不合法",
+      "site": "L8"
+    },
+    "56": {
+      "cause": "C5",
+      "definition": "题面明确给出了整数模数，程序在声明处写入了另一个数，后续余数或组合数计算沿用了错误的模数。",
+      "id": "56",
+      "name": "取模常量与题面指定值不符",
+      "site": "L3"
+    },
+    "57": {
+      "cause": "C1",
+      "definition": "计算可行方案时，一个值已经由当前状态和题目约束唯一决定，程序仍枚举多个取值并累加，因而多算方案。",
+      "id": "57",
+      "name": "把已确定的取值又当作自由选择",
+      "site": "L2"
+    },
+    "58": {
+      "cause": "C6",
+      "definition": "程序先按类别计算排列，再汇总答案。题面把同类中的不同编号视为不同对象，汇总时却只给每种类别顺序计一次。",
+      "id": "58",
+      "name": "按组计数后漏算组内可区分的排列",
+      "site": "L5"
+    },
+    "59": {
+      "cause": "C4",
+      "definition": "加速更新写入的状态已经前进多步，剩余步数却只扣一步，或反之。即使每个局部转移公式单独正确，算法也会停在错误的状态。",
+      "id": "59",
+      "name": "一次跳步实际跨过的状态数与步数计数不符",
+      "site": "L4"
+    },
+    "60": {
+      "cause": "C2",
+      "definition": "程序用当前状态满足条件作为开始跳步的信号，但周期公式还依赖更早的状态。第一次套用公式时，这些依赖尚未满足要求。",
+      "id": "60",
+      "name": "依赖状态尚未稳定就按周期外推",
+      "site": "L1"
+    },
+    "61": {
+      "cause": "C5",
+      "definition": "用上界位置减去下界位置来统计候选数量时，多个限制可能使下界越过上界。该区间没有候选，程序却把负数加进了总数。",
+      "id": "61",
+      "name": "把空交集计成负数",
+      "site": "L5"
+    },
+    "65": {
+      "cause": "C1",
+      "definition": "题目要求每个满足条件的对象贡献一次，状态却统计对象内部的匹配、位置选择等证明方式。有时同一对象因多种证明被重复计数，有时外层对象的选择压根没有进入状态。存在一种证明和恰好存在一种最优证明是两种不同的条件。",
+      "id": "65",
+      "name": "把证明方式数当成满足条件的对象数",
+      "site": "L4"
+    },
+    "69": {
+      "cause": "C7",
+      "definition": "程序为没有读者的对象分配了大量内存。对象可能只经历一次初始化，但之后的计算和输出都不依赖它。删除分配及其无用初始化即可消除这笔开销。",
+      "id": "69",
+      "name": "为没有读写者的容器分配大量内存",
+      "site": "L3"
+    },
+    "73": {
+      "cause": "C5",
+      "definition": "程序用下标或规模作为移位距离。距离达到整数位宽时，语言会折回到低位，导致程序读取另一个对象，或计算出错误的枚举上界。",
+      "id": "73",
+      "name": "移位距离回绕到低位",
+      "site": "L5"
+    },
+    "74": {
+      "cause": "C6",
+      "definition": "局部最优选择阻断后续可行解，题目没有规定按该顺序模拟。",
+      "id": "74",
+      "name": "局部选择耗尽后续必需资源",
+      "site": "L10"
+    },
+    "75": {
+      "cause": "C2",
+      "definition": "筛选条件成立便交付候选，未验证构造结果整体满足题意。",
+      "id": "75",
+      "name": "必要条件被当成构造成功的证明",
+      "site": "L7"
+    },
+    "76": {
+      "cause": "C6",
+      "definition": "相同的最终对象因切分、来源或生成路径不同而用了不同的去重键。",
+      "id": "76",
+      "name": "去重键保留无关构造信息",
+      "site": "L4"
+    },
+    "77": {
+      "cause": "C1",
+      "definition": "题面限定动作、信息或先后顺序，程序却在更大的可选集合上求解。",
+      "id": "77",
+      "name": "规定的执行过程被自由选择替代",
+      "site": "L10"
+    }
+  },
+  "checks": {
+    "01": [
+      "Trace the failing identifier from its external numbering through each conversion to the stored position. Name the same object at insertion and lookup and give the exact index at both points.",
+      "Trace the first and last legal object. With an indirect access, check the index read at each level."
+    ],
+    "02": [
+      "Separate a single contribution from the running total before combining them.",
+      "Add a second unequal contribution and trace both terms."
+    ],
+    "03": [
+      "List the authoritative value and every cached or indexed copy. Update them in the same logical step.",
+      "Update one object twice and query each reader after both updates."
+    ],
+    "04": [
+      "Write each necessary predicate on the actual variables. Keep the rejecting branch and preserve short-circuit guards.",
+      "Use one legal case per predicate where that predicate alone is false."
+    ],
+    "05": [
+      "Use the same order for insertion, lookup, ties and comparisons.",
+      "Compare equal keys and two unequal keys whose order reverses."
+    ],
+    "06": [
+      "Count visits across the entire input using actual input dimensions. Replace the repeated enumeration with an indexed or aggregated operation and state its invariant.",
+      "Compare with enumeration on a tiny legal case and calculate the work at the maximum legal size."
+    ],
+    "07": [
+      "Preserve legal gaps in the state instead of advancing only one contiguous frontier.",
+      "Use a case where skipping one item is necessary and a contiguous control."
+    ],
+    "08": [
+      "Trace the first and last legal values through the loop, guards and storage. Apply the same inclusive or exclusive convention to every reader.",
+      "Exercise the first, last and nearest excluded values."
+    ],
+    "09": [
+      "Build the inverse permutation explicitly and use one direction per conversion.",
+      "Round-trip a cycle of length three, not just a swap."
+    ],
+    "10": [
+      "Bound intermediate operands and widen before the operation. Check the declaration, expression and receiving variable together.",
+      "Use the largest legal operands and a value on either side of the old type limit."
+    ],
+    "11": [
+      "Place declarations in a scope that covers all readers. Check braces, redefinitions, declaration order and the required entry point.",
+      "Compile the complete file, then run the smallest legal input."
+    ],
+    "12": [
+      "Trace the computed answer to every return or print. Replace any placeholder with the final computed value and keep valid early exits.",
+      "Use one case where the correct output differs from the placeholder and one early-exit case."
+    ],
+    "13": [
+      "Write what each state records and decide whether two different histories can share it. Update state initialization, transition and answer readout together.",
+      "Choose two histories that share the old state but allow different next steps."
+    ],
+    "14": [
+      "Normalize references relative to the current window and reset links leaving it.",
+      "Slide past a previous occurrence and compare to a fresh window."
+    ],
+    "15": [
+      "Visit both intersecting children and combine in query order.",
+      "Query a single endpoint and a range straddling the split."
+    ],
+    "16": [
+      "Remove the object from every secondary index, preserving duplicate multiplicities.",
+      "Insert equal keys twice, remove one and query both indexes."
+    ],
+    "17": [
+      "Apply the parent update before cloning the child state; isolate sibling writes.",
+      "Two siblings share one parent update but only one has a local change."
+    ],
+    "18": [
+      "Match argument and return types to the actual language API without narrowing.",
+      "Compile the exact call and test both overload boundary values."
+    ],
+    "19": [
+      "Replace the surrogate formula with a domain-safe equivalent and bound each intermediate.",
+      "Compare exact values just below and above the arithmetic threshold."
+    ],
+    "20": [
+      "Separate the destination index from the accumulated value and apply the offset once.",
+      "Trace one item inserted into a nonempty state."
+    ],
+    "21": [
+      "Reset phase-local variables at the phase boundary; preserve shared state only.",
+      "Run two different cases in both orders and compare."
+    ],
+    "22": [
+      "Mask only unused bits in the last word, including the full-word case.",
+      "Check lengths word_size minus one, exactly word_size, and plus one."
+    ],
+    "23": [
+      "Keep restricted and unrestricted summaries separate through construction, merge and query.",
+      "Compare a filtered cross-boundary query with brute force."
+    ],
+    "24": [
+      "Replace the unavailable method with an equivalent provided by the target runtime.",
+      "Compile under the requested language version and exercise that call."
+    ],
+    "25": [
+      "Locate the first unresolved symbol, ensure its declaration or standard-library import is available, and check callers use the same identifier and type.",
+      "Compile or import the exact file and execute a case that reaches the affected caller."
+    ],
+    "26": [
+      "Update the call, input shape and interpretation of its result together.",
+      "Cover the changed return type and empty-result behavior."
+    ],
+    "27": [
+      "Match each output branch to the required number, order and text of fields. Remove extra output while preserving meaningful separators.",
+      "Check both success and alternate outcomes on legal inputs, including the exact output shape."
+    ],
+    "28": [
+      "Identify a strictly decreasing measure on every edge and handle the base case before descent.",
+      "Check the smallest nonterminal case and an equal-bound step."
+    ],
+    "29": [
+      "Compute peak live bytes. Roll layers, compress indices or store reachable states only.",
+      "Account for maximum dimensions, temporaries and stack."
+    ],
+    "30": [
+      "Derive the correct state and transitions from the required object. Prefer a more specific edit if applicable.",
+      "Compare the old and new quantities on the smallest case on which they disagree."
+    ],
+    "31": [
+      "At the failing access, identify which objects index the container. Compare their largest legal index with the dimension actually allocated; distinguish a wrong object key from a too-small allocation.",
+      "Hold the container size fixed and vary the number or maximum identifier of the objects used as indices."
+    ],
+    "32": [
+      "Return the object associated with the winning score and the required tie break.",
+      "Swap unequal candidates and repeat with equal scores."
+    ],
+    "33": [
+      "Assign one owner for each update and remove the duplicate application.",
+      "A single event must change the total exactly once."
+    ],
+    "34": [
+      "Compare exact integers or widened cross products, preserving strictness.",
+      "Check equality and neighboring fractions closer than the old epsilon."
+    ],
+    "35": [
+      "Restate the surviving interval as an explicit predicate before adjusting the bounds.",
+      "Test both endpoints and a value on each side."
+    ],
+    "36": [
+      "Route parsed inputs to the real solver and print its return value once.",
+      "Run two unequal inputs requiring different results."
+    ],
+    "37": [
+      "Use the digest to index candidates and verify equality of the underlying objects.",
+      "Check two unequal objects forced into the same bucket."
+    ],
+    "38": [
+      "Choose a single sign convention from accumulation through final subtraction.",
+      "Trace an isolated negative term and a cancelling pair."
+    ],
+    "39": [
+      "For each initialized state and accumulator, derive the value before the first update from the legal objects already present. Write the initial value at its actual declaration or initialization site. If the accumulation starts after the base layer, include its contribution exactly once when reading the total.",
+      "Evaluate the actual code for zero updates and one update separately. For a difference of two prefix totals, also test a range spanning the first counted layer and a range strictly after it. A constant offset can cancel in the latter."
+    ],
+    "40": [
+      "Use the task's semantic equality when forming groups and comparing keys.",
+      "Compare equal contents under distinct identifiers and a truly unequal control."
+    ],
+    "41": [
+      "If the specification treats whitespace as separators, read tokens by the declared count. Keep line-based parsing only for fields that genuinely depend on line boundaries.",
+      "Split one numeric record across two lines and check that the following record still parses."
+    ],
+    "42": [
+      "Evaluate the required operation before serializing its result.",
+      "Choose input text visibly different from the computed result."
+    ],
+    "43": [
+      "Use an exact membership index or an aggregate that certifies pruning.",
+      "Query an absent middle value repeatedly on alternating extremes."
+    ],
+    "44": [
+      "Provide one complete executable source file. Remove outer formatting and duplicated programs, then independently check the algorithm.",
+      "Compile the received file as delivered, then run a functional case."
+    ],
+    "45": [
+      "Restore a complete entry point, computation and final output. Remove incomplete fragments.",
+      "Check compilation, then a nontrivial case with known output."
+    ],
+    "46": [
+      "Carry original identifiers through transforms and reconstruct from predecessors.",
+      "Reorder duplicates and validate the returned identifiers against the input."
+    ],
+    "47": [
+      "Handle the exceptional legal operand before calling a partial operation.",
+      "Pair the exceptional value with its closest ordinary neighbor."
+    ],
+    "48": [
+      "Mark solved states only after all required contributions are available.",
+      "Trace a diamond with unequal path lengths."
+    ],
+    "49": [
+      "Skip only complete periods strictly preceding the requested rank.",
+      "Check the last rank of a period and the next rank."
+    ],
+    "50": [
+      "Recompute each marginal gain relative to the current value after the previous change.",
+      "Apply two increments and compare to recomputation from scratch."
+    ],
+    "51": [
+      "Use a rollback log or an incremental delta instead of copying the whole state.",
+      "Verify state restoration between consecutive trials and bound total cost."
+    ],
+    "52": [
+      "Align rank, dimension lengths and access order at allocation and use sites.",
+      "Use unequal dimensions and the last legal index of each."
+    ],
+    "53": [
+      "Give exactly one reader ownership of each input segment; pass parsed data onwards.",
+      "Use adjacent records with distinct sentinel values."
+    ],
+    "54": [
+      "Keep one declaration per scope and distinguish reassignment from shadowing.",
+      "Compile and verify the value used after the inner scope."
+    ],
+    "55": [
+      "Give captured state a legal lifetime and the intended value or reference semantics.",
+      "Compile and compare two invocations with different outer state."
+    ],
+    "56": [
+      "Reconstruct the required literal from the constraints; update all dependent arithmetic consistently.",
+      "Check a case where the competing interpretations produce different residues."
+    ],
+    "57": [
+      "Derive the forced value once and remove the redundant choice factor.",
+      "Use one forced and one genuinely free position."
+    ],
+    "58": [
+      "Restore the number of distinguishable labelings without permuting identical objects twice.",
+      "Enumerate a group of size two and compare with a singleton."
+    ],
+    "59": [
+      "Advance the counter by the exact number of represented transitions, handling the residual separately.",
+      "Compare small explicit steps with jumps at and around a multiple."
+    ],
+    "60": [
+      "Wait for the full dependency state to repeat before extrapolating.",
+      "Use a transient prefix whose output repeats before its state does."
+    ],
+    "61": [
+      "Clamp empty intersections to zero using the correct endpoint convention.",
+      "Test disjoint, touching and overlapping intervals."
+    ],
+    "65": [
+      "Count each accepted object once, even if several witnesses certify it.",
+      "Construct a single object with two witnesses and compare the expected multiplicity."
+    ],
+    "69": [
+      "Eliminate the unused allocation after verifying that no reader depends on it.",
+      "Check unchanged output and peak memory at maximum size."
+    ],
+    "73": [
+      "Promote the operand before shifting or select a sufficiently wide bit representation.",
+      "Check distances one below, at and above word width."
+    ],
+    "74": [
+      "Identify which resource is consumed. Prove an exchange or use a feasibility-aware state.",
+      "Compare two legal first choices that leave different feasible suffixes."
+    ],
+    "75": [
+      "Build a witness satisfying every constraint. Check the reconstructed object before returning it.",
+      "Use a candidate passing the filter but violating one final relation, plus a feasible control."
+    ],
+    "76": [
+      "Define equality of final objects. Key the deduplication by that equivalence at both insert and lookup.",
+      "Use two constructions of one result and a third yielding a genuinely different result."
+    ],
+    "77": [
+      "Represent only state available at this turn. Enforce the prescribed transition and stopping rule.",
+      "Contrast a globally attractive but forbidden action with the legal next action."
+    ]
+  },
+  "cause_probes": {
+    "C1": "Write the exact object and quantifier. Is the task simulation, existence, optimization or counting?",
+    "C2": "Which necessary condition or precondition is being treated as sufficient?",
+    "C3": "Trace the same logical object through sorting, renaming, lookup and reconstruction.",
+    "C4": "Find two histories merged into one state but with different valid next steps. Check update order.",
+    "C5": "Derive operand bounds before rounding, multiplication and reduction. Check flattened exponents.",
+    "C6": "Can two constructions be the same answer? Does a locally optimal choice preserve the suffix?",
+    "C7": "Bound actual work and storage at the stated limits. Check progress and repeated recomputation.",
+    "C8": "Check entry point, language rules, input grammar, output freedom and completeness of the source."
+  },
+  "site_checks": {
+    "L1": [
+      "核对出错谓词、分支优先级和缺失条件。",
+      "每次只改变一个条件，覆盖分支两侧。"
+    ],
+    "L10": [
+      "按执行顺序列出联动改动，明确每一步读写的状态。",
+      "沿一组边界输入检查关键中间值和最终结果。"
+    ],
+    "L2": [
+      "核对初始值、上下界、步长、终止条件和每轮更新。",
+      "检查零次、一次和最后一次迭代。"
+    ],
+    "L3": [
+      "核对声明类型、容器容量与实际对象数，逐项列出初值。",
+      "用最小规模和合法最大下标检查初始化。"
+    ],
+    "L4": [
+      "列出同一状态的首次写入、相关读写和下标映射。",
+      "追踪同一对象两次更新后的各处读数。"
+    ],
+    "L5": [
+      "核对操作数的类型、范围、符号和运算顺序。",
+      "用刚好触及边界及边界两侧的合法值复测。"
+    ],
+    "L6": [
+      "核对调用目标、签名、实参与返回值的使用。",
+      "用能区分参数顺序或接口语义的输入复测。"
+    ],
+    "L7": [
+      "追踪计算结果到每个返回或输出分支。",
+      "检查普通分支和提前退出的精确输出。"
+    ],
+    "L8": [
+      "核对声明、导入、可见范围和目标语言入口。",
+      "用目标语言编译完整文件，再执行对应路径。"
+    ],
+    "L9": [
+      "标出插入点的相邻源码和新增步骤的前置条件。",
+      "覆盖漏掉的路径，并检验原有路径仍然正确。"
+    ]
+  }
+}
